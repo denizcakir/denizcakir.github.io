@@ -215,4 +215,5 @@ else if(b.id==='reset'){flip(()=>apply(first));save();say('Kutular ilk düzenine
 else if(b.id==='edit'){const on=document.body.classList.toggle('edit');b.setAttribute('aria-pressed',on);b.innerHTML=on?T('Bitti','Done'):T('Düzenle','Arrange');say(on?'Kutunun köşesindeki işaretten tutup sürükle. Klavyede ok tuşları da çalışır.':'Kutuları sürükleyip kendi düzenini kurabilirsin.',on?'Drag a tile by its corner handle. Arrow keys work too.':'Drag the tiles to build your own layout.')}});
 $('dv').addEventListener('close',()=>$('v2').pause());
 }</script>
+{% include sohbet.html %}
 {% include analitik.html %}</body></html>
