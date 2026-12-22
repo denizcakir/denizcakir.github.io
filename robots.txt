@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://denizcakir.github.io/sitemap.xml
