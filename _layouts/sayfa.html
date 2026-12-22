@@ -7,4 +7,4 @@
 {% if page.date %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"datePublished":"{{ page.date | date: "%Y-%m-%d" }}","inLanguage":"tr","description":{{ ozet | jsonify }},"url":"{{ url }}","image":"{{ gorsel }}","author":{"@type":"Person","name":"Hüseyin Deniz Çakır","url":"{{ site.url }}/"}}</script>
 {% endif %}<script>try{if(localStorage.getItem('dc-tema')==='dark')document.documentElement.dataset.t='dark'}catch{}</script></head><body>
 <header><a href="/">Deniz Çakır</a><a href="/yazilar/">Tüm yazılar</a></header>
-<main>{{ content }}</main><footer>Hüseyin Deniz Çakır, inovasyon ve strateji</footer></body></html>
+<main>{{ content }}</main><footer>Hüseyin Deniz Çakır, inovasyon ve strateji{% if site.analytics %} · <a href="/gizlilik/">Gizlilik ve çerezler</a>{% endif %}</footer>{% include analitik.html %}</body></html>
