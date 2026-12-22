@@ -2,7 +2,7 @@ url: https://denizcakir.github.io
 timezone: Europe/Istanbul
 future: true
 analytics: G-M9HX922LJX
-kayit_adresi: "KAYIT_ADRESI"
+kayit_adresi: "https://script.google.com/macros/s/AKfycbwwq00nTaW9XqYOtsuW8tjn12QOqWmSLNiPWZjYmLTpydeLXD352duiQsQx5zdXNpY/exec"
 permalink: /yazilar/:title/
 exclude: [README.md]
 defaults:
