@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} | Deniz Çakır</title>
+{% assign url = page.url | prepend: site.url %}{% assign ozet = page.ozet | default: page.title %}{% if page.kapak %}{% assign gorsel = page.kapak | prepend: site.url %}{% else %}{% assign gorsel = "/poster.jpg" | prepend: site.url %}{% endif %}<meta name="description" content="{{ ozet | escape }}"><link rel="canonical" href="{{ url }}">
+<meta property="og:type" content="article"><meta property="og:title" content="{{ page.title | escape }}"><meta property="og:description" content="{{ ozet | escape }}"><meta property="og:url" content="{{ url }}"><meta property="og:image" content="{{ gorsel }}"><meta property="og:locale" content="tr_TR"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap"><link rel="stylesheet" href="/yazi.css">
+{% if page.date %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"datePublished":"{{ page.date | date: "%Y-%m-%d" }}","inLanguage":"tr","description":{{ ozet | jsonify }},"url":"{{ url }}","image":"{{ gorsel }}","author":{"@type":"Person","name":"Hüseyin Deniz Çakır","url":"{{ site.url }}/"}}</script>
+{% endif %}<script>try{if(localStorage.getItem('dc-tema')==='dark')document.documentElement.dataset.t='dark'}catch{}</script></head><body>
+<header><a href="/">Deniz Çakır</a><a href="/yazilar/">Tüm yazılar</a></header>
+<main>{{ content }}</main><footer>Hüseyin Deniz Çakır, inovasyon ve strateji</footer></body></html>

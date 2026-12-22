@@ -1,0 +1,8 @@
+url: https://denizcakir.github.io
+timezone: Europe/Istanbul
+future: true
+permalink: /yazilar/:title/
+exclude: [README.md]
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: yazi}

@@ -1,9 +1,6 @@
-<!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yazılar | Deniz Çakır</title>
-<meta name="description" content="Deniz Çakır’ın kalite, bilgi güvenliği, sürdürülebilirlik ve strateji üzerine yazıları."><link rel="canonical" href="https://denizcakir.github.io/yazilar/">
-<meta property="og:type" content="article"><meta property="og:title" content="Yazılar"><meta property="og:description" content="Deniz Çakır’ın kalite, bilgi güvenliği, sürdürülebilirlik ve strateji üzerine yazıları."><meta property="og:url" content="https://denizcakir.github.io/yazilar/"><meta property="og:image" content="https://denizcakir.github.io/poster.jpg"><meta property="og:locale" content="tr_TR"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap"><link rel="stylesheet" href="/yazi.css">
-<script>try{if(localStorage.getItem('dc-tema')==='dark')document.documentElement.dataset.t='dark'}catch{}</script></head><body>
-<header><a href="/">Deniz Çakır</a><a href="/yazilar/">Tüm yazılar</a></header>
-<main><h1>Yazılar</h1><ul class="list"><li><a href="/yazilar/iso-27001-yol-haritasi/">ISO 27001 doküman seti ve yol haritası</a><p class="dim">11 Kasım 2023</p><p>Bilgi güvenliği sistemini kurmak isteyenler için yedi adımlık yol haritası.</p></li><li><a href="/yazilar/karbon-salinimsiz-biyorafineri/">Biyorafineri ve karbon salınımsız üretim projesi hayata geçti</a><p class="dim">6 Ocak 2022</p><p>Biyolojik ham maddelerden ısı, elektrik ve yakıt üreten tesis Türkiye’de çalışmaya başladı.</p></li><li><a href="/yazilar/ncm-konferansi-yayinim/">NCM Konferansı’ndaki yayınım</a><p class="dim">15 Eylül 2021</p><p>Ankara’daki 12. NCM Konferansı’nda sunduğum bildiri ve bildiri kitabı.</p></li><li><a href="/yazilar/iso-45001-uzerine/">ISO 45001 standardı üzerine</a><p class="dim">14 Eylül 2021</p><p>İş sağlığı ve güvenliği standardı ve en kıymetli kaynağın neden insan olduğu.</p></li><li><a href="/yazilar/kalite-bir-sistem-yaklasimi/">Kalite, bir sistem yaklaşımı hakkında</a><p class="dim">26 Aralık 2019</p><p>Kalitenin kökeni, tanımları ve düşük kalitenin üreticiye zararı.</p></li></ul></main><footer>Hüseyin Deniz Çakır, inovasyon ve strateji</footer></body></html>
+---
+layout: sayfa
+title: Yazılar
+ozet: Deniz Çakır’ın kalite, bilgi güvenliği, sürdürülebilirlik ve strateji üzerine yazıları.
+---
+{% assign aylar = "Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık" | split: "," %}<h1>Yazılar</h1><ul class="list">{% for p in site.posts %}<li><a href="{{ p.url }}">{{ p.title | escape }}</a><p class="dim">{% assign a = p.date | date: "%-m" | minus: 1 %}{{ p.date | date: "%-d" }} {{ aylar[a] }} {{ p.date | date: "%Y" }}</p><p>{{ p.ozet | escape }}</p></li>{% endfor %}</ul>

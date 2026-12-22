@@ -1,2 +1,5 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://denizcakir.github.io/</loc></url><url><loc>https://denizcakir.github.io/yazilar/</loc></url><url><loc>https://denizcakir.github.io/yazilar/iso-27001-yol-haritasi/</loc></url><url><loc>https://denizcakir.github.io/yazilar/karbon-salinimsiz-biyorafineri/</loc></url><url><loc>https://denizcakir.github.io/yazilar/ncm-konferansi-yayinim/</loc></url><url><loc>https://denizcakir.github.io/yazilar/iso-45001-uzerine/</loc></url><url><loc>https://denizcakir.github.io/yazilar/kalite-bir-sistem-yaklasimi/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{{ site.url }}/</loc></url><url><loc>{{ site.url }}/yazilar/</loc></url>{% for p in site.posts %}<url><loc>{{ site.url }}{{ p.url }}</loc></url>{% endfor %}</urlset>

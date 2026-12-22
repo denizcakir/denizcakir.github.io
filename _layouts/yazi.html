@@ -1,0 +1,5 @@
+---
+layout: sayfa
+---
+{% assign aylar = "Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık" | split: "," %}<article><h1>{{ page.title | escape }}</h1><p class="dim"><time datetime="{{ page.date | date: "%Y-%m-%d" }}">{% assign a = page.date | date: "%-m" | minus: 1 %}{{ page.date | date: "%-d" }} {{ aylar[a] }} {{ page.date | date: "%Y" }}</time></p>{% if page.ozet %}<p class="lead">{{ page.ozet | escape }}</p>{% endif %}{% if page.kapak %}<p><img src="{{ page.kapak }}" alt=""></p>{% endif %}
+{{ content }}</article><div class="box"><p>Bu konuyu birlikte konuşmak ister misin?</p><a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0LOcnao99ULUXSg9dirZ37XNtfO1MRKnS_a5t7qsY8QctqW5Ddp34bJEfDuqo_EEJtCfVVfZ51?gv=true">Görüşme ayarla</a><a class="btn q" href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | prepend: site.url | url_encode }}">LinkedIn’de paylaş</a></div>

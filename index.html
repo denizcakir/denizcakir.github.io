@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="tr" data-l="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deniz Çakır | İnovasyon ve strateji uzmanı</title>
@@ -90,7 +93,7 @@ header{padding:10px 12px;gap:6px}.nav{order:3;display:none}#g{padding:4px 12px 4
 <section class="w w1 half vid" id="video"><video id="v" src="hero.mp4" poster="poster.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video><div class="row"><button class="btn" data-open="dv"><span class="tr">Büyüt</span><span class="en">Enlarge</span></button></div></section>
 <section class="w w1 half cal" id="takvim"><div><div class="dow" id="dow"></div><div class="num" id="num"></div></div><div class="push" style="display:grid;gap:8px"><a class="slot" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0LOcnao99ULUXSg9dirZ37XNtfO1MRKnS_a5t7qsY8QctqW5Ddp34bJEfDuqo_EEJtCfVVfZ51?gv=true" target="_blank" rel="noopener"><b><span class="tr">30 dakikalık görüşme</span><span class="en">30-minute call</span></b><small><span class="tr">Boş saatleri gör</span><span class="en">See open times</span></small></a><p class="dim sm"><span class="tr">Google Meet ile görüntülü</span><span class="en">Video call on Google Meet</span></p></div></section>
 <section class="w w2" id="dockT"><div class="prev" id="prev" aria-live="polite"></div><div class="dock" id="dock"></div></section>
-<section class="w w2 h2 win" id="yazi"><div class="bar1"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h2><span class="tr">Yazılarım</span><span class="en">My writing</span></h2></div><div class="split"><div class="lst" id="plist"></div><div class="read" id="pread" aria-live="polite"></div></div></section>
+<section class="w w2 h2 win" id="yazi"><div class="bar1"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h2><span class="tr">Yazılarım</span><span class="en">My writing</span></h2><a href="/yazilar/" style="margin-left:auto;font-size:14px;font-weight:600"><span class="tr">Tümü</span><span class="en">All</span></a></div><div class="split"><div class="lst" id="plist"></div><div class="read" id="pread" aria-live="polite"></div></div></section>
 <section class="w w2 h2 win" id="proje"><div class="bar1"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h2><span class="tr">Proje panosu</span><span class="en">Project board</span></h2></div><div class="board"><div class="stage" id="stage"><canvas id="cv" aria-hidden="true"></canvas><img id="pic" alt="" hidden><span id="cap"></span></div><div class="det" id="det" aria-live="polite"></div><div class="notes" id="notes"></div></div></section>
 <section class="w w1 h2 res" id="sonuc"><h2><span class="tr">Sektörlere göre sonuçlar</span><span class="en">Results by sector</span></h2><ul id="res"></ul></section>
 <section class="w w2 isoT" id="iso"><h2><span class="tr">ISO entegre uluslararası baş denetçi</span><span class="en">International integrated ISO lead auditor</span></h2><div class="iso" id="isoN"></div><p class="sm push"><span class="tr">ISO 27001 baş denetçi eğitimi: Kiwa, CQI IRCA onaylı, 2018. TÜV Thüringen kalite denetçisi ataması, 2017–2020. Entegre Kalite Mühendisliği: certTR, 2016.</span><span class="en">ISO 27001 lead auditor training: Kiwa, CQI IRCA approved, 2018. TÜV Thüringen quality auditor appointment, 2017–2020. Integrated Quality Engineering: certTR, 2016.</span></p></section>
@@ -117,11 +120,8 @@ pick($('dock'),[
 x=>$('prev').innerHTML=`<h2>${x.n}</h2><p class="dim">${x.d}</p><a class="push" href="${x.u}">${T('Aç','Open')}</a>`);
 const B='https://denizcakir.github.io/yazilar/';
 pick($('plist'),[
-{t:['ISO 27001 doküman seti ve yol haritası','ISO 27001 document set and roadmap'],y:'2023',u:'iso-27001-yol-haritasi/',d:['Bilgi güvenliği sistemini kurmak isteyenler için yedi adımlık yol haritası.','A seven-step roadmap for setting up an information security system.']},
-{t:['Haber notu: karbon salınımsız biyorafineri','News note: an emission-free biorefinery'],y:'2022',u:'karbon-salinimsiz-biyorafineri/',d:['Biyolojik ham maddelerden ısı, elektrik ve yakıt üreten tesis Türkiye’de çalışmaya başladı.','A plant in Türkiye that makes heat, power and fuel from biological raw materials began operating.']},
-{t:['NCM konferansındaki yayınım','My NCM conference paper'],y:'2021',u:'ncm-konferansi-yayinim/',d:['Ankara’daki 12. NCM Konferansı’nda sunduğum bildiri ve bildiri kitabı.','The paper I presented at the 12th NCM Conference in Ankara, with the proceedings.']},
-{t:['ISO 45001 üzerine','On ISO 45001'],y:'2021',u:'iso-45001-uzerine/',d:['İş sağlığı ve güvenliği standardı ve bir şirketin en değerli kaynağının neden insan olduğu.','The health and safety standard, and why people are a company’s most valuable resource.']},
-{t:['Kalite, bir sistem yaklaşımı','Quality, a systems approach'],y:'2019',u:'kalite-bir-sistem-yaklasimi/',d:['Kalitenin kökeni, tanımları ve düşük kalitenin üreticiye zararı.','Where quality comes from, how it is defined and what poor quality costs a manufacturer.']},],
+{% for p in site.posts limit:8 %}{t:[{{ p.title | escape | jsonify }},{{ p.title_en | default: p.title | escape | jsonify }}],y:'{{ p.date | date: "%Y" }}',u:'{{ p.slug }}/',d:[{{ p.ozet | escape | jsonify }},{{ p.ozet_en | default: p.ozet | escape | jsonify }}]},
+{% endfor %}],
 (x,i)=>`<button data-n="${i}">${T(...x.t)}<small>${x.y}</small></button>`,
 x=>$('pread').innerHTML=`<h2>${T(...x.t)}</h2>`+(x.u?`<p>${T(...x.d)}</p><div class="row"><a class="btn" href="${B+x.u}">${T('Yazıyı oku','Read (Turkish)')}</a><a class="btn q" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(B+x.u)}">${T('LinkedIn’de paylaş','Share on LinkedIn')}</a></div>`:''));
 /* proje sahnesi: tel kafes çizimler */
